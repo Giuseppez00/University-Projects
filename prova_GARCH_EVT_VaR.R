@@ -70,7 +70,7 @@ library(parallel)
 #----------------------------------------------------------------------------------------------
 # USER PARAMETERS — EDIT THESE BEFORE RUNNING
 #----------------------------------------------------------------------------------------------
-WORKING_DIR <- "C:/Users/User/Documents/MIURA_GARCH_EVT_VaR_2/Code"  
+WORKING_DIR <- ""  
 ASSET_SHEET <- 5        # Sheet: 1=SPY  2=QQQ  3=IWM  4=GLD  5=USO  6=DBA  7=BTC  8=ETH  9=XRP
 ASSET_NAME <- "USO"    # Ticker label — used in all output file names and plot titles
 WIN <- 1000     # Rolling window size (number of observations)
