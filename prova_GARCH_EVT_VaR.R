@@ -308,13 +308,14 @@ GARCH_filter_only <- function(prices, window = 500) {
   mu.hatfcst <- as.numeric(rugarch::fitted(fcst))
   sigma.hatfcst <- as.numeric(rugarch::sigma(fcst))
   residualsGARCH <- as.numeric(rugarch::residuals(fit, standardize = TRUE))
+  n=length(residualsGARCH)
   z <- -residualsGARCH[residualsGARCH < 0]
-  list(mu = mu.hatfcst, sigma = sigma.hatfcst, z = z)
+  list(mu = mu.hatfcst, sigma = sigma.hatfcst, z = z, n=n)
 }
 #----------------------------------------------------------------------------------------------
 # EVT ONLY — run once per threshold method, reusing the same GARCH residuals
 #----------------------------------------------------------------------------------------------
-EVT_from_z <- function(z, mu, sigma, method, alpha = 0.95, verbose = FALSE) {
+EVT_from_z <- function(z, mu, sigma, method,n, alpha = 0.95, verbose = FALSE) {
   valid_methods <- c("dAMSE", "eye", "PS", "mindist.mad", "mindist.ks", "HW", "DK", "GH", "Himp", "RT", "danielsson", "gomes", "hall")
   if (!(method %in% valid_methods))
     stop(sprintf("Invalid 'method'. Choose one of: %s", paste(valid_methods, collapse = ", ")))
@@ -344,13 +345,13 @@ EVT_from_z <- function(z, mu, sigma, method, alpha = 0.95, verbose = FALSE) {
   
   y <- z[z > u] - u
   k_eff <- sum(z > u)
-  n_evt <- length(z)
+  #n_evt <- length(z)
   if (k_eff < 5)
     stop(sprintf("Method '%s' produced too few exceedances above threshold (%d).", method, k_eff))
   if (length(y) < 10)
     stop(sprintf("Too few exceedances (%d) for stable GPD fit.", length(y)))
   
-  tail_prob <- (1 - alpha) / (k_eff / n_evt)
+  tail_prob <- (1 - alpha) / (k_eff / n)
   
   fit_gpd <- tryCatch(
     fpot(y, threshold = 0, model = "gpd"),
