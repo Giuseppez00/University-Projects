@@ -14,7 +14,7 @@ library(dplyr)
 
 set.seed(123)
 #path<- "C:\\path\\Dati_scaricati_FRED (3).xlsx"
-path<- "C:\\Users\\115878\\Desktop2\\Desktop\\MIURA-Quant\\miura-forecast yield curve\\Dati_scaricati_FRED (3).xlsx"
+path<- "C:\\\Dati_scaricati_FRED (3).xlsx"
 
 #read_excel(path, sheet = "JOLTS_UNE_monthly")
 USRECD_modificato_Monthly<-read_excel(path, sheet ="USRECD_modificato_Monthly")
