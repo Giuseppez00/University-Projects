@@ -28,7 +28,6 @@
 #
 # 4. ROLLING WINDOW FORECAST & BACKTESTING:
 #    - Executes a rolling window forecast where the GARCH filter is estimated once per window and EVT is then applied across multiple threshold selection methods.
-#    - Produces TYPE 2 plot: realised returns vs. all VaR estimates (Echaust Fig.2).
 #    - Validates model accuracy through Kupiec UC and Christoffersen CC likelihood-ratio tests, implemented natively (GAS package not available for R >= 4.5).
 #    - Evaluates performance via the Actual/Expected violations ratio (AE).
 #
