@@ -9,7 +9,6 @@ library(dplyr)
 
 
 set.seed(123)
-#path <- "C:\\Users\\goges\\OneDrive\\Desktop\\Progetto_R\\Dati_scaricati_FRED.xlsx"
 path<- "C:\\Dati_scaricati_FRED (3).xlsx"
 
 USRECD_modificato_Monthly <- read_excel(path, sheet = "USRECD_modificato_Monthly")
