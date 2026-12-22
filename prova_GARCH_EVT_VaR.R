@@ -14,7 +14,6 @@
 #    - Performs statistical testing: Jarque-Bera (Normality) and Ljung-Box 
 #      (Autocorrelation in returns and squared returns) to justify GARCH modeling.
 #    - Exports descriptive statistics (Skewness, Kurtosis, etc.) to Excel.
-#    - Produces TYPE 1 plot: daily log-returns of the assigned asset (Echaust Fig.1).
 #
 # 2. VOLATILITY MODELING (GARCH STAGE):
 #    - Fits an AR(1)-GJR-GARCH(1,1) model to capture asymmetry (leverage effects) 
@@ -39,7 +38,6 @@
 #    This extension is appropriate for equity and crypto markets and must be disclosed
 #    in the paper's methodology section.
 #
-# AUTHOR: [Miura Financial Research]
 #----------------------------------------------------------------------------------------------
 
 
@@ -90,7 +88,7 @@ if (current_dir != target_dir) {
 if (!dir.exists("plots")) dir.create("plots")
 
 #----------------------------------------------------------------------------------------------
-# SECTION 1 — EXPLORATORY ANALYSIS
+# SECTION 1
 # Descriptive statistics are computed on all 9 assets and saved to a shared Excel file.
 # Each collaborator runs this section once; the output is the same for everyone.
 #----------------------------------------------------------------------------------------------
@@ -142,8 +140,7 @@ cat("Completed. Saved file: stats_assets_excel.xlsx\n")
 
 
 #----------------------------------------------------------------------------------------------
-# TYPE 1 PLOT — Daily log-returns of the assigned asset (Echaust Fig.1 style)
-# Thin black line, white background, no grid. Uses the asset's full date range.
+#Daily log-returns of the assigned asset 
 #----------------------------------------------------------------------------------------------
 df_asset <- data_list[[ASSET_NAME]]
 xts_asset <- xts(as.numeric(df_asset[[2]]), order.by = as.Date(df_asset[[1]]))
@@ -165,7 +162,7 @@ cat(sprintf("TYPE 1 plot saved: plots/returns_%s.png\n", ASSET_NAME))
 
 
 #----------------------------------------------------------------------------------------------
-# SECTION 2 + 3 — GARCH-EVT CORE FUNCTION
+# SECTION 2 -3 — GARCH-EVT
 #----------------------------------------------------------------------------------------------
 # GARCH-EVT VALUE-AT-RISK (McNeil & Frey Approach)
 #----------------------------------------------------------------------------------------------
@@ -283,12 +280,12 @@ GARCH_EVT_VaR <- function(prices, window = 500, method, alpha = 0.95, verbose = 
 
 
 #----------------------------------------------------------------------------------------------
-# SECTION 4 — ROLLING WINDOW FORECAST
+# SECTION 4 — FORECAST
 # GARCH is run once per window, then EVT is applied across threshold methods
 #----------------------------------------------------------------------------------------------
 # FUNCTIONS
 #----------------------------------------------------------------------------------------------
-# GARCH FILTER ONLY — run once per rolling window
+# GARCH FILTER ONLY 
 #----------------------------------------------------------------------------------------------
 GARCH_filter_only <- function(prices, window = 500) {
   p <- as.numeric(prices)
@@ -469,8 +466,7 @@ write_xlsx(list(VaR_forecasts = data.frame(Date = out_dates, coredata(VaR_xts)),
 cat(sprintf("Saved: VaR_rolling_results_%s.xlsx\n", ASSET_NAME))
 
 #----------------------------------------------------------------------------------------------
-# TYPE 2 PLOT — Realised returns vs. VaR estimates (Echaust Fig.2 style)
-# All threshold methods shown on a single plot: returns in light grey, each VaR line in a distinct colour, violations marked with filled circles.
+#  Realised returns vs. VaR estimates (Echaust)
 #----------------------------------------------------------------------------------------------
 METHOD_COLORS <- c(
   dAMSE = "#E74C3C",         # red
@@ -531,10 +527,8 @@ cat(sprintf("TYPE 2 plot saved: %s\n", basename(fname_type2)))
 
 
 #----------------------------------------------------------------------------------------------
-# SECTION 5 — BACKTESTING
+# SECTION 5 — BACKTEST
 # Kupiec (1995) Unconditional Coverage (UC) and Christoffersen (1998) Conditional Coverage (CC = UC + Independence).
-# Implemented natively from the original likelihood-ratio statistics.
-# GAS::BacktestVaR is not available for R >= 4.5 and is therefore not used.
 #----------------------------------------------------------------------------------------------
 BacktestVaR_manual <- function(realized, var_hat, alpha) {
   p0 <- 1 - alpha
